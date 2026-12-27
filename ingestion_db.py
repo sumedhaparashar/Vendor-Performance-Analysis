@@ -8,11 +8,11 @@ logging.basicConfig(
     filename = "logs/ingestion_db.log",
     level=logging.DEBUG,
     format="%(asctime)s - %(levelname)s - %(message)s",
-    filemode="a" #append
+    filemode="a", #append
     force = True
 )
-
 engine = create_engine('sqlite:///inventory.db')
+
 
 def ingest_db(df, table_name, engine):
     '''this function will ingest the dataframe into the database table'''

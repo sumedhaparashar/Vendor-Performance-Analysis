@@ -87,9 +87,25 @@ def clean_data(df):
 
     #creating new columns for better analysis
     df['GrossProfit'] = df['TotalSalesDollars'] - df['TotalPurchaseDollars']
-    df['ProfitMargin'] = (df['GrossProfit']/df['TotalSalesDollars'])*100
-    df['StockTurnover'] = df['TotalSalesQuantity']/df['TotalPurchaseQuantity']
-    df['SalesToPurchaseRatio'] = df['TotalSalesDollars']/df['TotalPurchaseDollars']
+
+# Avoid division by zero
+    df['ProfitMargin'] = (
+    df['GrossProfit'].div(
+        df['TotalSalesDollars'].where(df['TotalSalesDollars'] != 0)
+    ) * 100
+)
+
+    df['StockTurnover'] = (
+    df['TotalSalesQuantity'].div(
+        df['TotalPurchaseQuantity'].where(df['TotalPurchaseQuantity'] != 0)
+    )
+)
+
+    df['SalesToPurchaseRatio'] = (
+    df['TotalSalesDollars'].div(
+        df['TotalPurchaseDollars'].where(df['TotalPurchaseDollars'] != 0)
+    )
+)
 
     return df
 
